@@ -1,0 +1,37 @@
+### Listar objeto
+GET http://127.0.0.1:3000/objeto
+
+### Crear objeto
+POST http://127.0.0.1:3000/objeto
+Content-Type: application/json
+
+{
+    "nombre": "Cartera roja modificada", 
+    "descripcion": "Cartera de cuero con documentos personales",
+    "lugar": "Aula 14",
+    "fecha": "2023-05-15",
+    "contacto": "0987654321",
+    "estado": "entregado",
+    "imagen": "imagen.jpg"
+
+}
+
+### Mostrar por ID
+GET http://127.0.0.1:3000/objeto/1
+
+### Actualizar objeto
+PUT http://127.0.0.1:3000/objeto/13
+Content-Type: application/json
+
+{
+    "nombre": "Cartera roja modificada", 
+    "descripcion": "Cartera de cuero con documentos personales",
+    "lugar": "Aula 14",
+    "fecha": "2023-05-15",
+    "contacto": "0987654321",
+    "estado": "entregado",
+    "imagen": "imagen.jpg"
+}
+
+### Eliminar objeto
+DELETE http://127.0.0.1:3000/objeto/13
