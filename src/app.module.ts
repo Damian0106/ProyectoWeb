@@ -5,6 +5,8 @@ import { ObjetoModule } from './objeto/objeto.module';
 import {TypeOrmModule} from '@nestjs/typeorm';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
+import { DatabaseModule } from './database/database.module';
+import { ConfigModule } from './config/config.module';
 
 @Module({
   imports: [ObjetoModule, TypeOrmModule.forRoot({
@@ -17,7 +19,7 @@ import { UsersModule } from './modules/users/users.module';
     autoLoadEntities: true,
     synchronize: true,
 
-  }), AuthModule, UsersModule],
+  }), AuthModule, UsersModule, DatabaseModule, ConfigModule],
   controllers: [AppController],
   providers: [AppService],
 })
