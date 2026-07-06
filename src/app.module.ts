@@ -3,6 +3,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ObjetoModule } from './objeto/objeto.module';
 import {TypeOrmModule} from '@nestjs/typeorm';
+import { AuthModule } from './modules/auth/auth.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [ObjetoModule, TypeOrmModule.forRoot({
@@ -15,7 +17,7 @@ import {TypeOrmModule} from '@nestjs/typeorm';
     autoLoadEntities: true,
     synchronize: true,
 
-  })],
+  }), AuthModule, UsersModule],
   controllers: [AppController],
   providers: [AppService],
 })
