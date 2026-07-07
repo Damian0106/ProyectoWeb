@@ -1,25 +1,28 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ObjetoModule } from './objeto/objeto.module';
+import { ObjetoModule } from './modules/objeto/objeto.module';
 import {TypeOrmModule} from '@nestjs/typeorm';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { DatabaseModule } from './database/database.module';
 import { ConfigModule } from './config/config.module';
+import { CategoriaModule } from './modules/categoria/categoria.module';
+import { UbicacionModule } from './modules/ubicacion/ubicacion.module';
+import { ReclamoModule } from './modules/reclamo/reclamo.module';
 
 @Module({
-  imports: [ObjetoModule, TypeOrmModule.forRoot({
-    type: 'postgres',
-    host: 'localhost',
-    username: 'postgres',
-    password: '12345',
-    port: 5432,
-    database: 'web',
-    autoLoadEntities: true,
-    synchronize: true,
+  imports: [
+    DatabaseModule,
+    ConfigModule,
+    AuthModule,
+    UsersModule,
+    ObjetoModule,
+    CategoriaModule,
+    UbicacionModule,
+    ReclamoModule,
+  ],
 
-  }), AuthModule, UsersModule, DatabaseModule, ConfigModule],
   controllers: [AppController],
   providers: [AppService],
 })

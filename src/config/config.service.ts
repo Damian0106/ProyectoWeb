@@ -1,33 +1,31 @@
 import { Injectable } from '@nestjs/common';
 import * as fs from 'fs';
 import { parse } from 'dotenv';
+import * as path from 'path';
 
 @Injectable()
 export class ConfigService {
     private readonly envConfig: { [key: string]: string };
 
     constructor() {
-        const isDevelopmentEnv = process.env.NODE_ENV !== 'production';
+        const env = process.env.NODE_ENV || 'development';
 
-        if (isDevelopmentEnv) {
-            const envFilePath = __dirname + '/../../.env.development';
-            const existsPath = fs.existsSync(envFilePath);
+        // Ruta al archivo .env desde la raíz del proyecto
+        const envFilePath = path.join(process.cwd(), `.env.${env}`);
+        console.log('Existe:', fs.existsSync(envFilePath));
 
-            if (!existsPath) {
-                console.log('.env.development no existe DEVELOPMENT');
-            }
-            this.envConfig = parse(fs.readFileSync(envFilePath));
-        } 
-        else {
-            const envFilePath = __dirname + '/../../.env.production';
-            const existsPath = fs.existsSync(envFilePath);
-            if (!existsPath) {
-                console.log('.env.production no existe PRODUCTION');
-            }
-            this.envConfig = parse(fs.readFileSync(envFilePath));
+        if (!fs.existsSync(envFilePath)) {
+            throw new Error(`No se encontró el archivo: .env.${env}`);
         }
+
+        this.envConfig = parse(fs.readFileSync(envFilePath));
     }
+
     get(key: string): string {
-        return this.envConfig[key];
+        const value = this.envConfig[key];
+        if (!value) {
+            throw new Error(`La variable de entorno '${key}' no existe.`);
+        }
+        return value;
     }
 }
