@@ -1,8 +1,14 @@
-import {PartialType} from "@nestjs/mapped-types";
-import {LoginAuthDto} from "./login_auth.dto";
-import {IsNotEmpty} from "class-validator";
+import { IsEmail, IsNotEmpty, MinLength } from 'class-validator';
 
-export class RegisterAuthDto extends PartialType(LoginAuthDto){
-    @IsNotEmpty()
-    name!: string;
+export class RegisterAuthDto {
+
+  @IsNotEmpty()
+  name!: string;
+
+  @IsEmail()
+  email!: string;
+
+  @IsNotEmpty()
+  @MinLength(6)
+  password!: string;
 }

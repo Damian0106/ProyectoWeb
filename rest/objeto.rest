@@ -1,37 +1,40 @@
-### Listar objeto
-GET http://127.0.0.1:3000/objeto
-
-### Crear objeto
-POST http://127.0.0.1:3000/objeto
+POST http://127.0.0.1:3000/auth/register
 Content-Type: application/json
 
 {
-    "nombre": "Cartera roja modificada", 
-    "descripcion": "Cartera de cuero con documentos personales",
-    "lugar": "Aula 14",
-    "fecha": "2023-05-15",
-    "contacto": "0987654321",
-    "estado": "entregado",
-    "imagen": "imagen.jpg"
-
+    "name": "Marcoo3",
+    "email": "prueba35@si.com",
+    "password": "1234567"
 }
-
-### Mostrar por ID
-GET http://127.0.0.1:3000/objeto/1
-
-### Actualizar objeto
-PUT http://127.0.0.1:3000/objeto/13
+###login
+POST http://127.0.0.1:3000/auth/login
 Content-Type: application/json
 
 {
-    "nombre": "Cartera roja modificada", 
-    "descripcion": "Cartera de cuero con documentos personales",
-    "lugar": "Aula 14",
-    "fecha": "2023-05-15",
-    "contacto": "0987654321",
-    "estado": "entregado",
-    "imagen": "imagen.jpg"
+    "name": "Marco",
+    "email": "prueba34@si.com",
+    "password": "123456"
 }
 
-### Eliminar objeto
-DELETE http://127.0.0.1:3000/objeto/13
+###
+GET http://127.0.0.1:3000/users
+Authorization: Bearer 
+
+###
+GET http://127.0.0.1:3000/users/3
+Authorization: Bearer 
+
+###
+DELETE http://127.0.0.1:3000/users/3
+Authorization: Bearer
+
+###
+PUT http://127.0.0.1:3000/users/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwibmFtZSI6IlBlZHJvIiwiZW1haWwiOiJwcnVlYmFAc2lvcy5jb20iLCJpYXQiOjE3ODM0NTk4NDQsImV4cCI6MTc4MzQ1OTg3NH0.DQj3QqoKcm8xDkuzrry8ITXaVP5MHmBSWsI7M2ptpXk
+Content-Type: application/json
+
+{
+    "name": "Marlon modified",
+    "mail": "prueba@si.com",
+    "password": "123456"
+}

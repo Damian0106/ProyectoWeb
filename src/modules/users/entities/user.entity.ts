@@ -26,9 +26,9 @@ export class User {
   password!: string;
 
   @OneToMany(() => Objeto, objeto => objeto.usuario)
-  objetos!: Objeto[];
+  objetos?: Objeto[];
 
   @OneToMany(() => Reclamo, reclamo => reclamo.usuario)
-  reclamos!: Reclamo[];
+  reclamos?: Reclamo[];
 
 }

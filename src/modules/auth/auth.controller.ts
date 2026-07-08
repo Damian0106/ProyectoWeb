@@ -12,8 +12,7 @@ export class AuthController {
     }
     @Post('register')
     register(@Body()userObj:RegisterAuthDto){
-        console.log(userObj);
-        return userObj;
+        return this.authService.register(userObj);
 
     }
 

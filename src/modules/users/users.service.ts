@@ -9,8 +9,9 @@ import { InjectRepository } from '@nestjs/typeorm';
 export class UsersService {
 
   constructor(@InjectRepository(User) private readonly userRepository: Repository<User>) {}
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+  async create(createUserDto: CreateUserDto) {
+    const user = this.userRepository.create(createUserDto);
+    return this.userRepository.save(user);
   }
 
   findAll() {
